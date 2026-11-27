@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Code2, Search, CloudCog } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -14,6 +14,13 @@ import { CtaButton } from "./CtaButton";
 
 type Filter = "all" | "erp" | "custom" | "web" | "ops";
 
+const HASH_TO_FILTER: Record<string, Filter> = {
+  "servicio-custom": "custom",
+  "servicio-web": "web",
+  "servicio-ops": "ops",
+  "servicio-erp": "erp",
+};
+
 export function ServicesBento({
   dict,
   onCta,
@@ -22,6 +29,18 @@ export function ServicesBento({
   onCta: () => void;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
+
+  useEffect(() => {
+    const applyHash = () => {
+      const id = window.location.hash.replace(/^#/, "");
+      const next = HASH_TO_FILTER[id];
+      if (next) setFilter(next);
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
+
   const filters: { id: Filter; label: string }[] = [
     { id: "all", label: dict.services.filters.all },
     { id: "erp", label: dict.services.filters.erp },
@@ -73,13 +92,14 @@ export function ServicesBento({
           <AnimatePresence mode="popLayout">
             {items.map((item) => (
               <motion.article
+                id={`servicio-${item.id}`}
                 key={item.id}
                 layout
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.35 }}
-                className={`spotlight-border glass rounded-2xl border border-white/10 p-6 ${item.span}`}
+                className={`spotlight-border glass scroll-mt-28 rounded-2xl border border-white/10 p-6 ${item.span}`}
               >
                 <ServiceIcon id={item.id} />
                 <h3 className="mt-4 font-display text-lg font-semibold text-white">

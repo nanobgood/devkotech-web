@@ -38,7 +38,8 @@ export function ErpSpotlight({ dict, onCta }: Props) {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <motion.article
-            className="spotlight-border glass relative overflow-hidden rounded-2xl border border-white/10 p-7"
+            id="erp-netsuite"
+            className="spotlight-border glass relative scroll-mt-28 overflow-hidden rounded-2xl border border-white/10 p-7"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
@@ -73,7 +74,8 @@ export function ErpSpotlight({ dict, onCta }: Props) {
           </motion.article>
 
           <motion.article
-            className="spotlight-border glass relative overflow-hidden rounded-2xl border border-white/10 p-7"
+            id="erp-odoo"
+            className="spotlight-border glass relative scroll-mt-28 overflow-hidden rounded-2xl border border-white/10 p-7"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
