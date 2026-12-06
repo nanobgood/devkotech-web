@@ -133,7 +133,7 @@ const es: Dictionary = {
     eyebrow: "Ingeniería · ERP · SEO",
     headline:
       "Ingeniería de Software, Integración ERP y Posicionamiento Digital que escalan tu operación.",
-    sub: "Equipo de profesionales certificados y con experiencia en Oracle NetSuite, Odoo, desarrollo a medida y SEO. Conectamos tu negocio con soluciones que rinden en operación y en Google.",
+    sub: "Trabaja con profesionales certificados. Crecimiento a la medida de tu negocio.",
     primaryCta: "Agendar Diagnóstico Gratuito",
     secondaryCta: "Explorar Soluciones ERP",
     diagram: {

@@ -49,7 +49,7 @@ export function Hero({ dict, onPrimary }: Props) {
             {dict.hero.headline}
           </motion.h1>
           <motion.p
-            className="mt-4 max-w-lg text-base leading-relaxed text-mist-soft sm:text-lg"
+            className="mt-4 max-w-md text-pretty text-base font-medium leading-snug text-electric-bright/95 sm:text-lg"
             {...enter(0.2)}
           >
             {dict.hero.sub}
