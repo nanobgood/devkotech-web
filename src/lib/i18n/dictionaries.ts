@@ -362,7 +362,7 @@ const en: Dictionary = {
     eyebrow: "Engineering · ERP · SEO",
     headline:
       "Software Engineering, ERP Integration, and Digital Positioning that scale your operations.",
-    sub: "A team of certified professionals experienced in Oracle NetSuite, Odoo, custom development, and SEO. We connect your business with solutions that perform in operations and on Google.",
+    sub: "Work with certified professionals. Growth tailored to your business.",
     primaryCta: "Book a Free Diagnosis",
     secondaryCta: "Explore ERP Solutions",
     diagram: {
